@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FKZD 内心真实星座测试 | 离谱玄学版</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: #0a0a1a;
+  color: #e0e0e0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.stars {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(ellipse at center, #0d0d2b 0%, #0a0a1a 100%);
+  z-index: -1;
+}
+.star {
+  position: absolute; border-radius: 50%; background: #fff;
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+@keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+.container { max-width: 680px; margin: 0 auto; padding: 20px; }
+
+/* 首页 */
+.page { display: none; }
+.page.active { display: block; }
+.title-section { text-align: center; padding: 60px 0 30px; }
+.title-section h1 {
+  font-size: 42px; font-weight: 900;
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b9d);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: 10px;
+}
+.title-section .sub { color: #888; font-size: 14px; margin-bottom: 5px; }
+.title-section .slogan {
+  font-size: 18px; color: #ff6b6b; margin: 20px 0;
+  text-decoration: line-through; text-decoration-color: #666;
+}
+.title-section .real-slogan {
+  font-size: 22px; color: #ffd93d; font-weight: bold;
+}
+.disclaimer {
+  background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.3);
+  border-radius: 12px; padding: 15px; margin: 20px 0; font-size: 13px; color: #ff9999;
+  line-height: 1.8;
+}
+.start-btn {
+  display: block; width: 80%; max-width: 300px; margin: 30px auto;
+  padding: 16px; font-size: 18px; font-weight: bold;
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+  color: #1a1a2e; border: none; border-radius: 50px;
+  cursor: pointer; transition: all 0.3s;
+}
+.start-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(255,107,107,0.5); }
+
+/* 测试题 */
+.progress-bar { height: 4px; background: #222; border-radius: 2px; margin: 20px 0; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #ff6b6b, #ffd93d); border-radius: 2px; transition: width 0.5s; }
+.progress-text { text-align: center; color: #666; font-size: 13px; margin-bottom: 20px; }
+.question-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px; padding: 30px; margin: 10px 0; animation: fadeIn 0.5s;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.question-text { font-size: 18px; font-weight: bold; margin-bottom: 25px; line-height: 1.6; color: #fff; }
+.option {
+  display: block; width: 100%; padding: 14px 18px; margin: 10px 0;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px; color: #ddd; font-size: 15px; text-align: left;
+  cursor: pointer; transition: all 0.3s; line-height: 1.5;
+}
+.option:hover { background: rgba(255,215,61,0.15); border-color: #ffd93d; color: #fff; transform: translateX(5px); }
+
+/* 结果页 */
+.result-card {
+  text-align: center; padding: 40px 25px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px; margin: 20px 0;
+}
+.result-emoji { font-size: 80px; margin-bottom: 15px; }
+.result-code { font-size: 36px; font-weight: 900; color: #ffd93d; letter-spacing: 3px; }
+.result-name { font-size: 24px; color: #ff6b6b; margin: 8px 0 5px; font-weight: bold; }
+.result-match { font-size: 14px; color: #666; margin-bottom: 20px; }
+.result-desc {
+  font-size: 15px; line-height: 2; color: #bbb; text-align: left;
+  padding: 20px; background: rgba(0,0,0,0.3); border-radius: 12px; margin: 15px 0;
+}
+.result-desc strong { color: #ffd93d; }
+.result-tagline { font-size: 20px; color: #fff; font-weight: bold; margin: 15px 0; font-style: italic; }
+.dims-section { margin: 25px 0; text-align: left; }
+.dims-section h3 { color: #ffd93d; margin-bottom: 15px; font-size: 16px; }
+.dim-row { display: flex; align-items: center; margin: 8px 0; font-size: 13px; }
+.dim-label { width: 80px; color: #888; flex-shrink: 0; }
+.dim-bar { flex: 1; height: 8px; background: #222; border-radius: 4px; margin: 0 10px; position: relative; }
+.dim-fill { height: 100%; border-radius: 4px; transition: width 1s; }
+.dim-val { width: 40px; text-align: right; color: #ffd93d; flex-shrink: 0; }
+.retry-btn {
+  display: inline-block; padding: 14px 40px; margin: 20px 10px;
+  background: transparent; border: 2px solid #ffd93d; color: #ffd93d;
+  border-radius: 50px; font-size: 16px; cursor: pointer; transition: all 0.3s;
+}
+.retry-btn:hover { background: #ffd93d; color: #1a1a2e; }
+.share-btn {
+  display: inline-block; padding: 14px 40px; margin: 20px 10px;
+  background: linear-gradient(135deg, #ff6b6b, #ff6b9d); border: none; color: #fff;
+  border-radius: 50px; font-size: 16px; cursor: pointer; transition: all 0.3s;
+}
+.share-btn:hover { transform: scale(1.05); }
+.footer-note { text-align: center; color: #444; font-size: 12px; margin: 30px 0; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="container">
+
+<!-- 首页 -->
+<div class="page active" id="page-home">
+  <div class="title-section">
+    <div class="sub">⚠️ 传统星座已经过时 ⚠️</div>
+    <h1>FKZD</h1>
+    <div class="sub">Fxxk Zodiac · 疯狂星座解构仪 (加强离谱版)</div>
+    <div class="slogan">白羊座热情、金牛座固执、双子座善变……</div>
+    <div class="real-slogan">别装了，这才是你内心真实的星座。</div>
+  </div>
+  <div class="disclaimer">
+    ⚠️ <strong>免责声明</strong>：本测试题极度荒诞，包含大量生活中根本不可能发生、但极其考验人性的极端情况。不可作为择偶标准、算命参考、遗嘱附录或精神状态鉴定报告。<br>
+    🔮 本测试采用<strong>量子玄学算法2.0</strong>，融合了你潜意识的逃避倾向和宇宙坍缩的概率计算得出结果。准不准全看你的心理承受能力。
+  </div>
+  <button class="start-btn" id="btn-start">🔮 测测我内心真实的星座</button>
+  <div class="footer-note">共20道离谱题 · 预计用时3分钟 · 含有24种极品结果</div>
+</div>
+
+<!-- 测试页 -->
+<div class="page" id="page-test">
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  <div class="progress-text" id="progress-text">1 / 20</div>
+  <div id="question-area"></div>
+</div>
+
+<!-- 结果页 -->
+<div class="page" id="page-result">
+  <div id="result-content"></div>
+</div>
+
+</div>
+
+<script>
+// ========== 星空背景 ==========
+(function() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2 + 1;
+    s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${1+Math.random()*3}s;`;
+    container.appendChild(s);
+  }
+})();
+
+// ========== 20道极度荒诞题目数据 ==========
+const questions = [
+  {
+    q: "外星人飞船吸走你，准备切开你的大脑做研究，你第一反应是？",
+    opts: [
+      { text: "赶紧切！看看到底是哪根筋搭错了导致我这么穷！", scores: {money:3, self:2, chaos:1} },
+      { text: "等等，能给我手机充个电先吗？我有一把游戏还没打完。", scores: {chaos:3, lazy:2, dead:1} },
+      { text: "终于可以不用上班了，随便切，切碎点没关系。", scores: {dead:3, lazy:2, ghost:1} },
+      { text: "向外星人激情推销地球特产（比如你的领导），试图把他卖了。", scores: {anger:3, control:2, social:1} }
+    ]
+  },
+  {
+    q: "街上遇到一条会说话的流浪狗，它压低声音对你说：“地球服务器还有五分钟关停。”你会？",
+    opts: [
+      { text: "立刻发小红书/朋友圈：“家人们谁懂啊，遇到一条造谣的狗！”", scores: {social:3, fake:2, chaos:1} },
+      { text: "长舒一口气，找个舒服的马路牙子躺下：“终于解脱了。”", scores: {dead:3, lazy:2, emo:1} },
+      { text: "冲进旁边的超市，把平时嫌贵的零食疯狂塞进嘴里。", scores: {eat:3, money:2, real:1} },
+      { text: "揪住狗的衣领质问：“服务器关了我的花呗还用还吗？！说话！”", scores: {worry:3, money:2, control:1} }
+    ]
+  },
+  {
+    q: "你不小心穿越回古代，但你的手机还有100%的电和无限WiFi。",
+    opts: [
+      { text: "躲在冷宫里天天刷短视频，做个赛博隐士，坚决不出门。", scores: {ghost:3, dead:2, lazy:1} },
+      { text: "给皇上放鬼畜视频，靠播放网络神曲成为一代国师。", scores: {chaos:3, social:2, control:1} },
+      { text: "焦虑症发作：“手机万一摔坏了怎么办？大清有修手机的吗？！”", scores: {worry:3, think:2, emo:1} },
+      { text: "开始给古代人科普MBTI，强行给满朝文武做性格测试。", scores: {control:3, social:2, fake:1} }
+    ]
+  },
+  {
+    q: "你老板突然在群里宣布：“本月工资取消，改为发放‘公司对你的爱’。”",
+    opts: [
+      { text: "在群里回复：“收到！老板的爱比钱更重要！”然后在工位上画圈圈诅咒。", scores: {fake:3, anger:2, real:1} },
+      { text: "立刻打包公司打印机、发财树和办公椅作为补偿带回家。", scores: {real:3, money:2, chaos:1} },
+      { text: "无所谓，反正本来也不够花，彻底进入“带薪拉屎”的最高境界。", scores: {lazy:3, dead:2, ghost:1} },
+      { text: "悲从中来，觉得自己这辈子就是个被资本家疯狂剥削的终极大冤种。", scores: {emo:3, self:2, worry:1} }
+    ]
+  },
+  {
+    q: "你发现你的宠物猫其实是外星间谍，它每天都在汇报你的拉跨生活。",
+    opts: [
+      { text: "痛哭流涕：“求求你把我的美颜照片发上去，别发抠脚的！”", scores: {fake:3, social:2, self:1} },
+      { text: "试图策反猫猫：“你们母星包吃包住吗？能不能带我一起走？”", scores: {dead:3, chaos:2, lazy:1} },
+      { text: "勃然大怒，开始克扣它的猫条：“吃我的喝我的还监视我？！”", scores: {anger:3, control:2, real:1} },
+      { text: "开始每天在家进行盛大的戏剧化表演，试图让外星人以为你是地球球长。", scores: {fake:3, chaos:2, think:1} }
+    ]
+  },
+  {
+    q: "丧尸病毒爆发，一群丧尸砸烂了你的门，但你刚点的豪华外卖骑手说还有100米就到。",
+    opts: [
+      { text: "跟丧尸商量：“能让我吃完这顿再咬我吗？我备注了多加肉的。”", scores: {eat:3, dead:2, chaos:1} },
+      { text: "掩护外卖员撤退！哪怕牺牲自己，也不能让外卖洒了！", scores: {eat:3, social:2, real:1} },
+      { text: "尖叫着疯狂寻找武器，最后举起了一个马桶搋子准备殊死一搏。", scores: {worry:3, control:2, anger:1} },
+      { text: "赶紧躺在地上装死，顺便把番茄酱涂在脸上试图混入其中。", scores: {ghost:3, lazy:2, fake:1} }
+    ]
+  },
+  {
+    q: "你获得了一个按键，按下去能消除所有尴尬记忆，但代价是以后喝奶茶都是生姜味。",
+    opts: [
+      { text: "绝对不按！尴尬算什么？生姜味奶茶才是真正的地狱！", scores: {eat:3, real:2, dead:1} },
+      { text: "疯狂连按一百下！只要能忘记那次社死，吃大蒜都行！", scores: {worry:3, self:2, ghost:1} },
+      { text: "思考：如果我把尴尬记忆都忘了，那我不就成了一个没有灵魂的空壳？", scores: {think:3, emo:2, control:1} },
+      { text: "把按键强行卖给别人，不仅消除不了尴尬，还要从中赚一笔。", scores: {money:3, chaos:2, social:1} }
+    ]
+  },
+  {
+    q: "你的影子突然自己站了起来，拍拍你的肩膀说：“你活得太窝囊了，换我来。”",
+    opts: [
+      { text: "扑通跪下：“大哥你早说啊！花呗和周报就交给你了，我去躺着！”", scores: {lazy:3, dead:2, money:1} },
+      { text: "严词拒绝：“凭什么！这是我的烂摊子，只能我自己来摆烂！”", scores: {real:3, anger:2, self:1} },
+      { text: "跟影子讨价还价：“那我们一三五你上，二四六我上，周日休息？”", scores: {control:3, think:2, fake:1} },
+      { text: "开始对着影子哭诉自己有多不容易，把影子硬生生说得抑郁了。", scores: {emo:3, self:2, worry:1} }
+    ]
+  },
+  {
+    q: "法庭上法官准备判你有罪，你发现大喊“异议！”能瞬间瞬移到床上，但衣服会留在原地。",
+    opts: [
+      { text: "毫不犹豫大喊“异议！”，反正是自己的床，光着就光着！", scores: {lazy:3, chaos:2, real:1} },
+      { text: "在法庭上疯狂辩论，坚决不喊，社死比坐牢更可怕！", scores: {worry:3, fake:2, social:1} },
+      { text: "思考如何在喊出的0.01秒内把衣服抓在手里一起带走。", scores: {think:3, control:2, worry:1} },
+      { text: "先摆个帅气的Pose，对全场大飞吻，然后再喊，留给世界一个传说。", scores: {social:3, chaos:2, fake:1} }
+    ]
+  },
+  {
+    q: "财神爷现身，说给你一个亿，条件是你以后每次出门都必须戴着红鼻子小丑面具。",
+    opts: [
+      { text: "别说小丑面具，让我天天戴脚镣都行，钱打哪个卡？", scores: {money:3, real:2, lazy:1} },
+      { text: "试图和财神爷谈判：“半个亿，换成奥特曼面具行不行？”", scores: {control:3, think:2, chaos:1} },
+      { text: "拒绝。我高贵的灵魂和精致的人设绝对不能被玷污！", scores: {fake:3, worry:2, social:1} },
+      { text: "不仅自己戴，还要花钱雇一千个人跟我一起戴，把它变成时尚潮流！", scores: {chaos:3, social:2, money:1} }
+    ]
+  },
+  {
+    q: "打开冰箱，发现昨晚剩下的半块披萨正在和一瓶可乐进行领土谈判。",
+    opts: [
+      { text: "拿出手机录像发朋友圈：“家人们，我的冰箱建国了。”", scores: {social:3, chaos:2, fake:1} },
+      { text: "关上冰箱门。只要我没看见，我的精神就是正常的。", scores: {ghost:3, worry:2, dead:1} },
+      { text: "以“造物主”的身份介入调停，最终把它们俩都吃进肚子里完成统一。", scores: {eat:3, control:2, real:1} },
+      { text: "开始跟披萨倾诉自己的工作烦恼，把披萨说得发霉了。", scores: {emo:3, self:2, think:1} }
+    ]
+  },
+  {
+    q: "阎王爷在生死簿上找不到你的名字，决定让你自己写一个死法，你选？",
+    opts: [
+      { text: "“被钱砸死”，死在装满钞票的泳池里，体验终极快乐。", scores: {money:3, chaos:2, real:1} },
+      { text: "“在深睡眠中安详离世”，最好是一觉睡了100年那种。", scores: {lazy:3, dead:2, ghost:1} },
+      { text: "“吃撑而死”，在吃完米其林三星的最后一口甜点时离开。", scores: {eat:3, real:2, emo:1} },
+      { text: "“被自己的帅气/美貌帅死”，让全人类在我的葬礼上惊叹。", scores: {fake:3, social:2, chaos:1} }
+    ]
+  },
+  {
+    q: "平行宇宙的你是一个身价百亿的霸总，他发消息说想跟你互换人生一天。",
+    opts: [
+      { text: "马上换！然后在一天内把他的钱全转给自己，不留后路！", scores: {money:3, control:2, anger:1} },
+      { text: "拒绝。万一他把我的号玩废了怎么办？我的外卖满减券还没用呢！", scores: {worry:3, eat:2, think:1} },
+      { text: "换过去之后，躺在几百平米的大床上什么都不干，体验有钱的无聊。", scores: {lazy:3, dead:2, ghost:1} },
+      { text: "嘲笑他：“你根本不懂每天不用早起开会（因为待业）的快乐！”", scores: {self:3, fake:2, dead:1} }
+    ]
+  },
+  {
+    q: "你被选中参加真人秀：在一个纯白的房间里什么都不干待7天，奖金一千万。",
+    opts: [
+      { text: "终于能毫无心理负担地发呆了！简直是为我量身定做的天堂！", scores: {dead:3, ghost:2, lazy:1} },
+      { text: "进去前先在脑内构建一个完整的《甄嬛传》剧场，自己演7天。", scores: {think:3, chaos:2, fake:1} },
+      { text: "待到第三天开始因为没有手机可以刷而疯狂抓头发、撞墙。", scores: {worry:3, social:2, emo:1} },
+      { text: "第五天开始跟墙角的一只蚂蚁拜把子，并起名叫“翠花”。", scores: {chaos:3, emo:2, self:1} }
+    ]
+  },
+  {
+    q: "你的手机突然长出了手和脚，冲过来给了你一巴掌：“别再刷降智视频了！”",
+    opts: [
+      { text: "反手给它一巴掌：“我花钱买你不是让你来教育我的！给我播！”", scores: {anger:3, control:2, real:1} },
+      { text: "捂着脸大哭：“连我的手机都嫌弃我，我果然是个废物。”", scores: {self:3, emo:2, worry:1} },
+      { text: "立刻把它抓起来关进抽屉里：“成精了是吧，二手市场见！”", scores: {money:3, control:2, chaos:1} },
+      { text: "趁机跟它谈判：“那你以后能帮我自动回复工作群消息吗？”", scores: {lazy:3, think:2, dead:1} }
+    ]
+  },
+  {
+    q: "算命大师告诉你，你上辈子是一根被踩瘪的香蕉。",
+    opts: [
+      { text: "恍然大悟：“怪不得我这辈子这么软弱又容易受伤，原来是基因决定！”", scores: {emo:3, self:2, dead:1} },
+      { text: "掀了大师的摊子：“你才是香蕉！你全家都是香蕉！”", scores: {anger:3, chaos:2, real:1} },
+      { text: "陷入深思：“那踩我的人是谁？我这辈子是不是在找他复仇？”", scores: {think:3, worry:2, control:1} },
+      { text: "觉得很酷，立刻把自己的微信网名改成“踩瘪の香蕉”。", scores: {fake:3, social:2, chaos:1} }
+    ]
+  },
+  {
+    q: "你拥有了读心术，但只能听到方圆五十米内所有鸽子的内心想法。",
+    opts: [
+      { text: "去广场上倾听，结果发现鸽子全在骂人类“这群傻X又给老子喂发霉面包”。", scores: {real:3, chaos:2, anger:1} },
+      { text: "试图指挥鸽子大军去攻击你讨厌的人，成为城市暗影领主。", scores: {control:3, chaos:2, fake:1} },
+      { text: "觉得太吵了，从此戴上降噪耳机，再也不去有鸽子的地方。", scores: {ghost:3, worry:2, lazy:1} },
+      { text: "听着听着觉得鸽子的人生也很痛苦，然后和鸽子一起抱头痛哭。", scores: {emo:3, self:2, think:1} }
+    ]
+  },
+  {
+    q: "宇宙还有十分钟就要毁灭了，这时候你暗恋的人突然给你发消息“在吗？”",
+    opts: [
+      { text: "“都要死了还搁这‘在吗’？有屁快放！”", scores: {anger:3, real:2, control:1} },
+      { text: "激动到手抖，用剩下的九分半钟化了个妆，假装不在意地回复。", scores: {fake:3, social:2, worry:1} },
+      { text: "直接无视。世界都要毁灭了，谁还谈恋爱啊，抓紧时间躺平。", scores: {dead:3, lazy:2, ghost:1} },
+      { text: "回复：“我爱你！但我现在要去拯救地球了，来生再见！”", scores: {chaos:3, social:2, emo:1} }
+    ]
+  },
+  {
+    q: "你不小心手滑，点赞了前任十年前的非主流自拍。",
+    opts: [
+      { text: "立刻注销账号、砸烂手机、连夜买站票逃离这个星球。", scores: {ghost:3, worry:2, dead:1} },
+      { text: "若无其事地把对方所有的照片全赞一遍，伪装成是被盗号了。", scores: {fake:3, control:2, chaos:1} },
+      { text: "疯狂拍打自己的手：“叫你手欠！”并陷入深度自我厌恶。", scores: {self:3, emo:2, worry:1} },
+      { text: "顺势发条消息过去：“哟，当年这发型挺像被雷劈的啊。”", scores: {real:3, anger:2, chaos:1} }
+    ]
+  },
+  {
+    q: "恶魔逼你选一个诅咒：A.每次走路鞋子都会发出小丑般的声音；B.每次笑都会发出鹅叫声。",
+    opts: [
+      { text: "选A。只要我一直坐着不走路，诅咒就追不上我。", scores: {lazy:3, dead:2, think:1} },
+      { text: "选B。反正我平时生活那么苦，根本没什么机会笑。", scores: {emo:3, self:2, dead:1} },
+      { text: "全都要！这两样加起来我就能去当网红直播赚钱了！", scores: {money:3, chaos:2, social:1} },
+      { text: "坚决不选，并试图跟恶魔探讨诅咒背后的伦理道德问题。", scores: {think:3, control:2, worry:1} }
+    ]
+  }
+];
+
+// ========== 24种内心星座结果 ==========
+const results = [
+  // 1-8: 初始老班底
+  {
+    code: "CHBED", name: "床星座", emoji: "🛏️",
+    tagline: "\"我没有迟到，是世界醒得太早了。\"",
+    dims: {lazy:95, dead:80, ghost:60, eat:50, self:40},
+    desc: "你的灵魂住在一张永远睡不够的床上。你的人生哲学是<strong>\"能躺着绝不坐着，能睡着绝不醒着\"</strong>。对这个世界最大的贡献就是——少出门、少添乱。你不是懒，你只是<strong>节能模式</strong>。"
+  },
+  {
+    code: "WAIML", name: "外卖座", emoji: "🥡",
+    tagline: "\"人间不值得，但外卖值得。\"",
+    dims: {eat:95, lazy:75, chaos:60, money:55, real:50},
+    desc: "你的信仰是<strong>满减优惠</strong>。人生巅峰是在三个外卖APP之间比价省下2块钱那一刻。\"吃饱了才有力气减肥\"是你贯穿一生的自我欺骗。<strong>你的厨房可能已经长蘑菇了</strong>，但你不在乎。"
+  },
+  {
+    code: "GUIYN", name: "鬼影座", emoji: "👻",
+    tagline: "\"我不是社恐，我是社会性死亡的幸存者。\"",
+    dims: {ghost:95, self:70, worry:65, think:55, emo:45},
+    desc: "你是人群中最透明的存在。快递柜密码记得比自己生日清楚。你不是不想社交，你只是觉得<strong>人类这个物种太复杂了</strong>。你的理想生活是——<strong>在黑暗中关灯</strong>。"
+  },
+  {
+    code: "JIAOQ", name: "焦气座", emoji: "😰",
+    tagline: "\"别人数羊睡觉，我数焦虑。\"",
+    dims: {worry:95, emo:80, think:70, control:60, self:55},
+    desc: "你不仅焦虑已发生的事，还焦虑\"万一焦虑本身让我生病了\"这种meta焦虑。出门检查三遍门锁，活成了一个人形预警系统。你不是神经质，你只是<strong>安全意识过于超前</strong>。"
+  },
+  {
+    code: "EMOGN", name: "emo宫", emoji: "🌧️",
+    tagline: "\"我不是矫情，是情绪太丰满了。\"",
+    dims: {emo:95, self:80, dead:65, think:60, ghost:50},
+    desc: "早上看到落叶能伤感到中午，晚上听一首歌能哭到凌晨。你活在一部<strong>永远在下雨的文艺片</strong>里。只要给你一个触发点，你就能自发产生无限的悲伤能量。"
+  },
+  {
+    code: "CAODL", name: "草地座", emoji: "🌿",
+    tagline: "\"野火烧不尽，上班吹又生。\"",
+    dims: {real:90, anger:75, chaos:65, dead:50, control:40},
+    desc: "你像一棵野草，怎么踩都踩不死，但也绝对不会开出花来。你的生存哲学：不装逼不矫情，吃饱喝足混日子。你不是坚强，你只是<strong>已经麻了</strong>。"
+  },
+  {
+    code: "QIONG", name: "穷神座", emoji: "💸",
+    tagline: "\"我不是买不起，我是觉得不值。\"",
+    dims: {money:95, real:80, worry:65, eat:50, lazy:45},
+    desc: "你的银行卡余额是你最大的秘密，因为说出来可能会吓到自己。你人生最大的恐惧不是死亡，是月底。你和钱的关系就像异地恋：<strong>永远见不到面</strong>。"
+  },
+  {
+    code: "SIWNG", name: "死亡座", emoji: "💀",
+    tagline: "\"我还活着吗？不确定。\"",
+    dims: {dead:95, lazy:80, self:70, emo:60, ghost:55},
+    desc: "你的精神状态一直处于\"人已走茶已凉\"模式。活着的证据只有两个：还在呼吸、还在交房租。你的口号是：<strong>躺平不是放弃，是提前退休</strong>。"
+  },
+
+  // 9-16: 中坚力量
+  {
+    code: "HUNDN", name: "混沌座", emoji: "🌀",
+    tagline: "\"反正都要出事，不如出个大的。\"",
+    dims: {chaos:95, social:70, eat:60, anger:50, real:45},
+    desc: "你就是行走的<strong>人间抽象派艺术</strong>。你的逻辑链条永远缺少中间三个环节，但最终结果莫名其妙是对的。你不是疯，你只是大脑带宽太高，现实世界跟不上。"
+  },
+  {
+    code: "NIUBI", name: "牛逼座", emoji: "🦬",
+    tagline: "\"不是我牛逼，是你们太一般了。\"",
+    dims: {control:90, chaos:70, social:65, anger:55, real:50},
+    desc: "你内心住着一个霸道总裁。你喜欢掌控一切，从吃饭点菜到路线规划，都要当拍板的人。你的致命缺点是：<strong>嘴上都是道理，行动全靠感觉</strong>。"
+  },
+  {
+    code: "YANZI", name: "演技座", emoji: "🎭",
+    tagline: "\"我不是在装，我是在保护你们。\"",
+    dims: {fake:95, social:75, worry:65, control:55, self:50},
+    desc: "在领导、朋友、独处时你完全是三个物种。你不是虚伪，你是社会化生存的天才。你最害怕的事：被人看穿你什么都在演。"
+  },
+  {
+    code: "SIKCR", name: "思考座", emoji: "🧠",
+    tagline: "\"我想太多不是我的错，是这世界bug太多。\"",
+    dims: {think:95, worry:80, ghost:65, self:60, emo:55},
+    desc: "能花三小时思考\"平行宇宙的我在干嘛\"，但工作PPT一个字也写不出。你是大脑版的永动机——停不下来，但也没产出任何有用的东西。"
+  },
+  {
+    code: "BICHI", name: "自贬座", emoji: "🗑️",
+    tagline: "\"别夸我了，我不配。\"",
+    dims: {self:95, emo:80, dead:70, ghost:60, worry:55},
+    desc: "你是自我贬低的世界冠军。你最大的才能是：用100种方式说服自己是个废物，同时让身边的人急得直跺脚。"
+  },
+  {
+    code: "SHEJX", name: "社交座", emoji: "🎪",
+    tagline: "\"我不是话多，是安静会让我窒息。\"",
+    dims: {social:95, chaos:75, eat:60, fake:50, real:45},
+    desc: "你是社交核武器，所到之处没有冷场。你的致命缺点是：一旦独处超过30分钟，就会开始跟Siri聊天。<strong>孤独是你最大的敌人，WiFi是你最好的朋友。</strong>"
+  },
+  {
+    code: "FENTY", name: "愤怒座", emoji: "🔥",
+    tagline: "\"我不是脾气大，是你们太欠了。\"",
+    dims: {anger:95, real:80, chaos:70, control:60, emo:45},
+    desc: "你的怒点低到可以在微观层面被触发。你发完火会后悔，但下次还敢。你的人生就是一个不断<strong>\"爆炸→道歉→爆炸\"</strong>的永恒循环。"
+  },
+  {
+    code: "CTRLF", name: "掌控座", emoji: "🎮",
+    tagline: "\"不是我控制欲强，是你们太不靠谱了。\"",
+    dims: {control:95, worry:80, fake:65, think:60, anger:50},
+    desc: "你是计划之神。出门攻略比博士论文还长。一旦计划被打乱，你的情绪就崩塌。你不是完美主义，你是\"不完美就会死\"主义。"
+  },
+
+  // 17-24: 全新扩充的极品星座
+  {
+    code: "GEZII", name: "鸽子座", emoji: "🕊️",
+    tagline: "\"下次一定，下次一定。\"",
+    dims: {lazy:90, ghost:85, fake:70, real:40, dead:60},
+    desc: "你是一只永不兑现承诺的虚拟鸟类。对你来说，'在路上了'的意思是我刚醒，'下次一定'的意思是下辈子再说。你的爽感永远来源于取消聚会的那一刻。"
+  },
+  {
+    code: "GANGJ", name: "杠精座", emoji: "🧱",
+    tagline: "\"虽然但是，你说的肯定不对。\"",
+    dims: {anger:95, control:80, chaos:70, social:60, think:50},
+    desc: "你的人生乐趣就是反驳别人。就算别人说地球是圆的，你也要杠一下说在局部是平的。只要有人说话，你体内的DNA就会自动提取出'反面论点'。"
+  },
+  {
+    code: "MOYUU", name: "摸鱼座", emoji: "🐟",
+    tagline: "\"只要我敲键盘够快，老板就不知道我在看小说。\"",
+    dims: {lazy:95, fake:80, real:70, money:65, ghost:50},
+    desc: "你是职场里的隐形大师。你每天上班8小时，有7个半小时在伪装工作，剩下的半小时在思考中午吃什么。你深知：努力不一定有钱，但摸鱼一定爽。"
+  },
+  {
+    code: "YUANZ", name: "大冤种座", emoji: "🤡",
+    tagline: "\"没关系，我来买单/背锅/加班吧。\"",
+    dims: {self:95, emo:85, social:80, worry:70, real:60},
+    desc: "你永远是吃亏的那一个。帮人砍拼多多被反弹，帮人代购被扣税，你的人生就是一本吃亏百科全书。哪怕被骗了，你还要替骗子找借口说他可能也不容易。"
+  },
+  {
+    code: "XIJIN", name: "戏精座", emoji: "🎬",
+    tagline: "\"奥斯卡真的欠我一座小金人。\"",
+    dims: {fake:95, social:90, chaos:85, emo:75, control:50},
+    desc: "你的内心随时在上演《甄嬛传》。别人掉根头发，你能在脑内脑补出一场绝症生离死别的大戏。你渴望聚光灯，哪怕是做个核酸，你都要走出红毯的步伐。"
+  },
+  {
+    code: "CYBER", name: "赛博座", emoji: "🤖",
+    tagline: "\"肉身已死，赛博永生。\"",
+    dims: {dead:90, ghost:85, chaos:80, social:70, think:60},
+    desc: "你只有连上Wi-Fi时才算活着。三次元的你唯唯诺诺连个招呼都不敢打，二次元/网络上的你重拳出击能同时对线十个群。拔掉网线，你就会原地蒸发。"
+  },
+  {
+    code: "HUNON", name: "糊弄座", emoji: "🙈",
+    tagline: "\"啊对对对，你说的都对。\"",
+    dims: {lazy:90, ghost:80, fake:85, dead:75, real:50},
+    desc: "你是万能敷衍机器。你的词汇库只有'确实'、'没毛病'、'啊对对对'和'哈哈哈哈'。靠着这四句话，你成功走遍了天下，且没有任何人发现你根本没带脑子聊天。"
+  },
+  {
+    code: "MENGY", name: "白日梦座", emoji: "💭",
+    tagline: "\"等我中了一个亿，我就把你买下来。\"",
+    dims: {think:95, chaos:85, lazy:80, emo:65, worry:50},
+    desc: "你的脑洞比黑洞还大。你每天最累的活动就是在脑子里花光不存在的一千万，以及规划如果丧尸爆发你要躲在哪个超市。现实很骨感，但你的脑内剧场极其丰满。"
+  }
+];
+
+// ========== 测试逻辑 ==========
+let currentQ = 0;
+let scores = {};
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function startTest() {
+  currentQ = 0;
+  scores = {};
+  showPage('page-test');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const area = document.getElementById('question-area');
+  const progress = document.getElementById('progress');
+  const ptext = document.getElementById('progress-text');
+  progress.style.width = ((currentQ + 1) / questions.length * 100) + '%';
+  ptext.textContent = `${currentQ + 1} / ${questions.length}`;
+  
+  let html = `<div class="question-card"><div class="question-text">${q.q}</div>`;
+  q.opts.forEach((opt, i) => {
+    html += `<button class="option" data-idx="${i}">${opt.text}</button>`;
+  });
+  html += '</div>';
+  area.innerHTML = html;
+  area.querySelectorAll('.option').forEach(btn => {
+    btn.addEventListener('click', function() { selectOption(parseInt(this.dataset.idx)); });
+  });
+}
+
+function selectOption(idx) {
+  const opt = questions[currentQ].opts[idx];
+  for (let k in opt.scores) {
+    scores[k] = (scores[k] || 0) + opt.scores[k];
+  }
+  currentQ++;
+  if (currentQ < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  // 计算每个结果的匹配度
+  let bestMatch = null, bestScore = -1;
+  results.forEach(r => {
+    let s = 0, maxS = 0;
+    for (let k in r.dims) {
+      s += (scores[k] || 0) * (r.dims[k] / 100);
+      maxS += 20 * (r.dims[k] / 100); // 调整最大分为20题的可能最高分
+    }
+    const match = Math.min(99, Math.round(55 + (s / Math.max(maxS, 1)) * 44));
+    if (s > bestScore) { bestScore = s; bestMatch = { ...r, matchPct: match }; }
+  });
+
+  const r = bestMatch;
+  const dimNames = {
+    lazy:'躺平力', dead:'已读不回力', ghost:'社交隐身', worry:'焦虑值',
+    emo:'情绪波动', think:'过度思考', chaos:'混沌指数', self:'自我否定',
+    eat:'干饭能量', money:'钱包焦虑', real:'真实指数', fake:'演技水平',
+    social:'社交能量', control:'控制欲', anger:'愤怒值'
+  };
+  const dimColors = {
+    lazy:'#6bcb77', dead:'#888', ghost:'#9b59b6', worry:'#e74c3c',
+    emo:'#3498db', think:'#f39c12', chaos:'#e91e63', self:'#95a5a6',
+    eat:'#ff9800', money:'#ffd93d', real:'#2ecc71', fake:'#9b59b6',
+    social:'#ff6b9d', control:'#4d96ff', anger:'#ff4444'
+  };
+
+  // 生成维度条
+  let dimsHtml = '';
+  const allDims = ['lazy','dead','ghost','worry','emo','think','chaos','self','eat','money','real','fake','social','control','anger'];
+  allDims.forEach(d => {
+    const val = Math.min(99, Math.max(5, Math.round((scores[d] || 0) / 20 * 100 + Math.random() * 15)));
+    dimsHtml += `<div class="dim-row">
+      <span class="dim-label">${dimNames[d]}</span>
+      <div class="dim-bar"><div class="dim-fill" style="width:${val}%;background:${dimColors[d]}"></div></div>
+      <span class="dim-val">${val}%</span>
+    </div>`;
+  });
+
+  document.getElementById('result-content').innerHTML = `
+    <div class="result-card">
+      <div class="result-emoji">${r.emoji}</div>
+      <div class="result-code">${r.code}</div>
+      <div class="result-name">${r.name}</div>
+      <div class="result-match">匹配度 ${r.matchPct}% · 量子玄学2.0精准定位</div>
+      <div class="result-tagline">${r.tagline}</div>
+      <div class="result-desc">${r.desc}</div>
+      <div class="dims-section">
+        <h3>🔮 十五维人格落点</h3>
+        ${dimsHtml}
+      </div>
+      <button class="retry-btn" id="btn-retry">🔄 不服再测一次</button>
+      <button class="share-btn" id="btn-share">📤 分享结果</button>
+    </div>
+    <div class="disclaimer" style="margin-top:20px;">
+      ⚠️ <strong>系统备注</strong>：本结果由量子玄学引擎2.0(Pro Max版)生成，误差范围±114514%。如果你觉得不准，说明你还没有认清自己。如果你觉得准，那说明你已经<strong>彻底没救了</strong>。
+    </div>
+    <div class="footer-note">
+      灵感来源：SBTI测试 (sbti.unun.dev) · 本测试纯属重度整活<br>
+      仅供娱乐，请勿用于算命、看风水、找对象或人生规划<br>
+      © 2026 FKZD · Fxxk Zodiac · 你的星座是假的
+    </div>
+  `;
+  showPage('page-result');
+  document.getElementById('btn-retry').addEventListener('click', startTest);
+  document.getElementById('btn-share').addEventListener('click', function() {
+    alert('截图分享给朋友吧！让他们也来测测自己内心真实的星座 🔮');
+  });
+}
+
+// ========== 初始化事件绑定 ==========
+document.getElementById('btn-start').addEventListener('click', startTest);
+</script>
+</body>
+</html>
